@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    def flutterSdkPath = {
+        def properties = new Properties()
+        file("local.properties").withReader("UTF-8") { reader -> properties.load(reader) }
+        properties.getProperty("flutter.sdk")
+    }()
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+}
+
+include ':app'
